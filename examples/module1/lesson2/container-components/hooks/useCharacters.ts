@@ -20,10 +20,18 @@ export const useCharacters = (name: string, gender: string) => {
         const response = await fetch(
           `https://rickandmortyapi.com/api/character/?name=${name}&gender=${gender}`
         );
+
+        const data = await response.json();
+
         if (!response.ok) {
+          if (data?.error) {
+            setError(data.error);
+            setCharacters([]);
+            return;
+          }
           throw new Error(`HTTP error! status: ${response.status}`);
         }
-        const data = await response.json();
+
         setCharacters(data.results || []);
       } catch (err) {
         setError('Error! Failed to fetch characters.');
