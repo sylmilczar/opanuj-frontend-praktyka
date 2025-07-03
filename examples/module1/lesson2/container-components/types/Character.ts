@@ -4,4 +4,6 @@ export interface Character {
   gender: string;
   image: string;
   created: string;
+  species: string;
+  status: string;
 }
