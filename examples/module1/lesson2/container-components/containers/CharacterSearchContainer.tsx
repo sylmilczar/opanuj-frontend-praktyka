@@ -1,34 +1,20 @@
-import { useEffect, useState } from 'react';
+import { useMemo, useState } from 'react';
 import CharacterList from '../components/CharacterList';
 import SearchForm from '../components/SearchForm';
 import SearchTitle from '../components/SearchTitle';
-import type { Character } from '../types/Character';
+import { useCharacters } from '../hooks/useCharacters';
+import { sortCharacters } from '../utils/sortCharacters';
 
 function CharacterSearchContainer() {
   const [name, setName] = useState('');
   const [gender, setGender] = useState('');
-  const [characters, setCharacters] = useState<Character[]>([]);
+  const { characters, loading, error } = useCharacters(name, gender);
   const [sortOption, setSortOption] = useState('');
 
-  useEffect(() => {
-    if (name || gender) {
-      fetch(
-        `https://rickandmortyapi.com/api/character/?name=${name}&gender=${gender}`
-      )
-        .then((response) => response.json())
-        .then((data) => setCharacters(data.results || []))
-        .catch((error) => console.error('Error fetching data:', error));
-    }
-  }, [name, gender]);
-
-  const sortedCharacters = [...characters].sort((a, b) => {
-    if (sortOption === 'name') {
-      return a.name.localeCompare(b.name);
-    } else if (sortOption === 'created') {
-      return new Date(a.created).getTime() - new Date(b.created).getTime();
-    }
-    return 0;
-  });
+  const sortedCharacters = useMemo(
+    () => sortCharacters(characters, sortOption),
+    [characters, sortOption]
+  );
 
   return (
     <>
@@ -44,7 +30,14 @@ function CharacterSearchContainer() {
         setSortOption={setSortOption}
       />
       <div className="pt-12" />
-      <CharacterList characters={sortedCharacters} />
+      {loading ? (
+        <p>Loading...</p>
+      ) : error ? (
+        <p>{error}</p>
+      ) : (
+        <CharacterList characters={sortedCharacters} />
+      )}
+
       <div className="pt-16" />
     </>
   );
