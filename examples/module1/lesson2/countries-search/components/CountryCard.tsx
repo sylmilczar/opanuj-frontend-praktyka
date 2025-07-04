@@ -32,13 +32,13 @@ function CountryCard({ country }: { country: Country }) {
       </div>
       <div className="mt-2 flex items-center gap-4">
         <div className="flex flex-col justify-center text-left">
-          <p className="text-sm text-gray-50">Stolica: {capital}</p>
+          <p className="text-sm text-gray-50">Capital: {capital}</p>
           <p className="text-sm text-gray-50">
-            Język/i: {mappedLanguages.join(',')}
+            Language/s: {mappedLanguages.join(',')}
           </p>
-          <p className="text-sm text-gray-50">Waluta: {currency}</p>
+          <p className="text-sm text-gray-50">Currency: {currency}</p>
           <p className="text-sm text-gray-50" data-testid="country-population">
-            Populacja: {population.toLocaleString('pl-PL')}
+            Population: {population.toLocaleString('pl-PL')}
           </p>
         </div>
       </div>

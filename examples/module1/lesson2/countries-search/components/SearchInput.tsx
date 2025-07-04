@@ -9,7 +9,7 @@ export function SearchInput({ searchValue, setSearchValue }: SearchInputProps) {
       <input
         className="border h-8 mt-1 w-full indent-2 rounded-md"
         type="text"
-        placeholder="Wpisz..."
+        placeholder="Type..."
         value={searchValue}
         onChange={(e) => setSearchValue(e.target.value)}
       />

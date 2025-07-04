@@ -1,6 +1,6 @@
 export const FILTER_FIELDS = [
-  { value: 'name', name: 'nazwa kraju' },
-  { value: 'currency', name: 'waluta' },
-  { value: 'lang', name: 'język (pełny skrót)' },
-  { value: 'capital', name: 'stolica' },
+  { value: 'name', name: 'country name' },
+  { value: 'currency', name: 'currency' },
+  { value: 'lang', name: 'language (full code)' },
+  { value: 'capital', name: 'capital' },
 ];

@@ -12,7 +12,7 @@ export function SearchTypeSelect({
   return (
     <div className="min-w-[300px]">
       <label className="flex items-center gap-2">
-        Wyszukaj:
+        Search:
         <select
           value={searchTypeOption}
           onChange={(e) => setSearchTypeOption(e.target.value)}
