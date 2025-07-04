@@ -21,8 +21,11 @@ function CountryCard({ country }: { country: Country }) {
         className="text-md font-bold mb-1 text-gray-50"
         data-testid="country-name"
       >
-        [{code}] {officialName}
+        {name}
       </h3>
+      <i className="text-sm text-gray-50">
+        [{code}] {officialName}
+      </i>
       <div className="bg-gray-500 rounded-lg p-2 justify-center flex">
         <img
           src={flag}

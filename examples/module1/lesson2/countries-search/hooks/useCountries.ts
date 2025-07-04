@@ -42,9 +42,8 @@ export const useCountries = (
           });
 
           if (!response.ok) {
-            console.log(response);
             if (response.status === 404) {
-              throw new Error('Brak danych dla tego zapytania.');
+              throw new Error('No countries found');
             } else {
               throw new Error(`HTTP error! status: ${response.status}`);
             }
@@ -82,7 +81,7 @@ export const useCountries = (
         } catch (err: any) {
           console.log(err);
           if (err.name === 'AbortError') return;
-          setError(err.message || 'Błąd pobierania danych.');
+          setError(err.message || 'Failed to fetch');
           setCountries([]);
         } finally {
           setLoading(false);
