@@ -5,14 +5,14 @@ import CountriesList from '../components/CountriesList';
 import type { CountrySearchParams } from '../types/Country';
 import { SearchTypeSelect } from '../components/SearchTypeSelect';
 import { sortCountries } from '../utils/sortCountries';
-import ascIcon from '../assets/icons/asc.png';
-import dscIcon from '../assets/icons/dsc.png';
-import sortIcon from '../assets/icons/sort.png';
+import { SortDropdown } from '../components/SortDropdown';
+
+type SortOption = '' | 'name_asc' | 'name_dsc' | 'population_asc' | 'population_dsc';
 
 const CountriesSearchContainer = () => {
   const [searchValue, setSearchValue] = useState('');
   const [searchTypeOption, setSearchTypeOption] = useState('name');
-  const [sortOption, setSortOption] = useState<'asc' | 'dsc' | ''>('');
+  const [sortOption, setSortOption] = useState<SortOption>('');
 
   const params = useMemo(() => {
     if (!searchValue) return { type: 'all', value: '' } as CountrySearchParams;
@@ -21,20 +21,15 @@ const CountriesSearchContainer = () => {
       value: searchValue,
     } as CountrySearchParams;
   }, [searchValue, searchTypeOption]);
+
   const { countries, loading, error } = useCountries(params);
 
-  const sortedCountries = useMemo(
-    () => sortCountries(countries, sortOption),
-    [countries, sortOption]
-  );
-  const handleSortOptionChange = () => {
-    setSortOption((prev) => {
-      if (prev === '') return 'asc';
-      if (prev === 'asc') return 'dsc';
-      if (prev === 'dsc') return 'asc';
-      return '';
-    });
-  };
+  const sortedCountries = useMemo(() => {
+    if (!sortOption) return countries;
+
+    const [field, order] = sortOption.split('_');
+    return sortCountries(countries, order as 'asc' | 'dsc', field as 'name' | 'population');
+  }, [countries, sortOption]);
 
   return (
     <main className="mx-2 py-4">
@@ -50,36 +45,11 @@ const CountriesSearchContainer = () => {
           />
         </div>
       </form>
+
       <div className="my-2 flex justify-end">
-        <button
-          className="flex justify-center gap-2"
-          onClick={handleSortOptionChange}
-        >
-          Sort by name{' '}
-          {sortOption === 'asc' ? (
-            <img
-              className="h-6"
-              src={ascIcon}
-              alt="sort by asc"
-              style={{ filter: 'invert(1) brightness(2)' }}
-            />
-          ) : sortOption === 'dsc' ? (
-            <img
-              className="h-6"
-              src={dscIcon}
-              alt="sort by dsc"
-              style={{ filter: 'invert(1) brightness(2)' }}
-            />
-          ) : (
-            <img
-              className="h-6"
-              src={sortIcon}
-              alt="sort icon"
-              style={{ filter: 'invert(1) brightness(2)' }}
-            />
-          )}
-        </button>
+        <SortDropdown sortOption={sortOption} setSortOption={setSortOption} />
       </div>
+
       <div className="my-1">
         {loading ? (
           <p>Loading...</p>
