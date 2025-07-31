@@ -34,7 +34,7 @@ function Comments() {
         setComments([
           ...comments,
           {
-            id: comments.length + 1,
+            id: comments?.length + 1,
             text: newComment,
             author: 'John Doe',
             rating: parseInt(newRating, 10),
@@ -50,10 +50,10 @@ function Comments() {
 
   return (
     <>
-      {comments.length > 0 && (
+      {comments?.length > 0 && (
         <h2 className="font-bold text-xl my-2">Comments</h2>
       )}
-      {comments.map((comment) => (
+      {comments?.map((comment) => (
         <div
           className="bg-violet-400 rounded-xl text-white p-4 mb-2 shadow"
           key={comment.id}
@@ -64,7 +64,7 @@ function Comments() {
           </p>
         </div>
       ))}
-      {comments.length > 0 && (
+      {comments?.length > 0 && (
         <form onSubmit={(e) => storeNewComment(e)}>
           <div className="flex flex-col">
             <input
@@ -105,11 +105,11 @@ function Authors() {
 
   return (
     <>
-      {authors.length > 0 && (
+      {authors?.length > 0 && (
         <h2 className="font-bold text-xl mb-2">Authors</h2>
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
-        {authors.map((author) => (
+        {authors?.map((author) => (
           <div className="bg-blue-200 p-2 rounded-lg shadow" key={author.id}>
             <div className="flex flex-row items-center mb-2">
               <img
@@ -148,10 +148,10 @@ function Articles() {
 
   return (
     <>
-      {articles.length > 0 && (
+      {articles?.length > 0 && (
         <h2 className="font-bold text-xl mt-2">Articles</h2>
       )}
-      {articles.map((article) => (
+      {articles?.map((article) => (
         <div className="bg-white mt-2 p-2 rounded-lg shadow" key={article.id}>
           <h2 className="font-bold">{article.title}</h2>
           <p>{article.content}</p>
@@ -164,8 +164,8 @@ function Articles() {
           </div>
         </div>
       ))}
-      {authors.length > 0 && (
-        <p className="text-right mt-4">Created by {authors.length} authors</p>
+      {authors?.length > 0 && (
+        <p className="text-right mt-4">Created by {authors?.length} authors</p>
       )}
     </>
   );

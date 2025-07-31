@@ -29,7 +29,7 @@ function useAuthorsQuery(authorsAPI: string) {
 function Placeholder({ lines, height }: { lines: number; height: number }) {
   return (
     <>
-      {Array.from({ length: lines }).map((_, i) => (
+      {Array.from({ length: lines })?.map((_, i) => (
         <div
           key={i}
           className={`animate-pulse h-${height} bg-gray-300 rounded-lg mb-2`}
@@ -57,8 +57,8 @@ function Comments() {
   return (
     <>
       <h2 className="font-bold text-xl my-2">Comments</h2>
-      {comments.length === 0 && <Placeholder lines={3} height={16} />}
-      {comments.map((comment) => (
+      {comments?.length === 0 && <Placeholder lines={3} height={16} />}
+      {comments?.map((comment) => (
         <div
           className="bg-violet-400 rounded-xl text-white p-4 mb-2 shadow"
           key={comment.id}
@@ -90,7 +90,7 @@ function CommentsForm({
     dispatch({
       type: 'ADD_COMMENT',
       payload: {
-        id: comments.length + 1,
+        id: comments?.length + 1,
         text: newComment,
         author: 'John Doe',
         rating: parseInt(newRating, 10),
@@ -110,7 +110,7 @@ function CommentsForm({
 
   return (
     <>
-      {comments.length > 0 && (
+      {comments?.length > 0 && (
         <form onSubmit={(e) => storeNewComment(e)}>
           <div className="flex flex-col">
             <input
@@ -153,7 +153,7 @@ function Authors() {
       )}
       <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-2">
         {data &&
-          data.map((author) => (
+          data?.map((author) => (
             <div className="bg-blue-200 p-2 rounded-lg shadow" key={author.id}>
               <div className="flex flex-row items-center mb-2">
                 <img
@@ -189,8 +189,8 @@ function Articles() {
   return (
     <>
       <h2 className="font-bold text-xl mt-2">Articles</h2>
-      {articles.length === 0 && <Placeholder lines={5} height={24} />}
-      {articles.map((article) => (
+      {articles?.length === 0 && <Placeholder lines={5} height={24} />}
+      {articles?.map((article) => (
         <div className="bg-white mt-2 p-2 rounded-lg shadow" key={article.id}>
           <h2 className="font-bold">{article.title}</h2>
           <p>{article.content}</p>
@@ -204,7 +204,7 @@ function Articles() {
         </div>
       ))}
       {authors && (
-        <p className="text-right mt-4">Created by {authors.length} authors</p>
+        <p className="text-right mt-4">Created by {authors?.length} authors</p>
       )}
     </>
   );
