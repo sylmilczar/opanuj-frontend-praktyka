@@ -1,35 +1,19 @@
-import { useState, useEffect } from 'react';
-import type { User } from '../model/User';
 import { getStatusColor } from '../utils/statusColors';
+import { useUsers } from '../hooks/useUsers';
 
 const UsersList = () => {
-  const [users, setUsers] = useState<User[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data: users, isLoading, error } = useUsers();
 
-  const fetchUsers = async () => {
-    try {
-      const response = await fetch('http://localhost:3000/api/data/users');
-      if (!response.ok) throw new Error('Failed to fetch users');
-      const data = await response.json();
-      setUsers(data);
-    } catch (e) {
-      setError(e instanceof Error ? e.message : 'An error occurred');
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    fetchUsers();
-  }, []);
-
-  if (loading) return <div>Loading users...</div>;
-  if (error) return <div>Error: {error}</div>;
+  if (isLoading) return <div>Loading users...</div>;
+  if (error) {
+  const errorMessage =
+    error instanceof Error ? error.message : 'An error occurred';
+  return <div>Error: {errorMessage}</div>;
+}
 
   return (
     <div className="grid gap-4" data-testid="users-list">
-      {users.map((user) => (
+      {users?.map((user) => (
         <div
           key={user.id}
           data-testid="user-item"
