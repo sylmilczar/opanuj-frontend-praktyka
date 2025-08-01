@@ -6,10 +6,10 @@ const UsersList = () => {
 
   if (isLoading) return <div>Loading users...</div>;
   if (error) {
-  const errorMessage =
-    error instanceof Error ? error.message : 'An error occurred';
-  return <div>Error: {errorMessage}</div>;
-}
+    const errorMessage =
+      error instanceof Error ? error.message : 'An error occurred';
+    return <div>Error: {errorMessage}</div>;
+  }
 
   return (
     <div className="grid gap-4" data-testid="users-list">

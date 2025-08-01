@@ -3,3 +3,8 @@ export interface User {
   name: string;
   status: string;
 }
+
+export interface NewUserData {
+  name: string;
+  status: string;
+}
