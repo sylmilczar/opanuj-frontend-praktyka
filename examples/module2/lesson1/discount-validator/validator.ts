@@ -8,6 +8,9 @@ export function formValidator(
   if (!firstName) {
     errors.push('First name is required');
   }
+  if (firstName && firstName.length < 2) {
+    errors.push('First name need to have at least 2 characters');
+  }
 
   if (!lastName) {
     errors.push('Last name is required');
